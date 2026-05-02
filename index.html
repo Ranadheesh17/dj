@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Car Booking UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #1e3c72, #2a5298);
+      margin: 0;
+      color: #333;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      background: #2a5298;
+      color: white;
+      font-size: 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1e3c72;
+    }
+
+    .cars {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+    }
+
+    .car-card {
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .car-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    .car-card img {
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    .booked {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e8f5e9;
+      border-left: 5px solid green;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Car Booking</h1>
+
+    <div class="form-group">
+      <label>Name</label>
+      <input type="text" id="name" placeholder="Enter your name" />
+    </div>
+
+    <div class="form-group">
+      <label>Pickup Date</label>
+      <input type="date" id="date" />
+    </div>
+
+    <div class="form-group">
+      <label>Select Car</label>
+      <select id="car">
+        <option value="Sedan">Sedan</option>
+        <option value="SUV">SUV</option>
+        <option value="Hatchback">Hatchback</option>
+      </select>
+    </div>
+
+    <button onclick="bookCar()">Book Now</button>
+
+    <div class="cars">
+      <div class="car-card">
+        <img src="https://source.unsplash.com/400x200/?sedan" />
+        <h3>Sedan</h3>
+      </div>
+      <div class="car-card">
+        <img src="https://source.unsplash.com/400x200/?suv" />
+        <h3>SUV</h3>
+      </div>
+      <div class="car-card">
+        <img src="https://source.unsplash.com/400x200/?hatchback" />
+        <h3>Hatchback</h3>
+      </div>
+    </div>
+
+    <div class="booked" id="confirmation"></div>
+  </div>
+
+  <script>
+    function bookCar() {
+      const name = document.getElementById('name').value;
+      const date = document.getElementById('date').value;
+      const car = document.getElementById('car').value;
+
+      if (!name || !date) {
+        alert('Please fill all details');
+        return;
+      }
+
+      const confirmation = document.getElementById('confirmation');
+      confirmation.style.display = 'block';
+      confirmation.innerHTML = `\n        <strong>Booking Confirmed!</strong><br>\n        Name: ${name}<br>\n        Car: ${car}<br>\n        Date: ${date}\n      `;
+    }
+  </script>
+</body>
+</html>
+
